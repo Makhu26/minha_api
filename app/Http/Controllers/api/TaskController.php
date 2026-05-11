@@ -68,5 +68,4 @@ class TaskController extends Controller
         return response()->json(['message' => 'Tarefa eliminada com sucesso.']);
     }
 
-    }
 }

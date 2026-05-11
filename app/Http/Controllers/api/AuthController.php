@@ -11,26 +11,26 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    public function register(Request $resquest)
+    public function register(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'email' => 'required|email|string|max:255|unique:users',
-            'password' => 'required|string|min:6|confirmed',
-        ]);
+        'name' => 'required|string|max:100',
+        'email' => 'required|email|string|max:255|unique:users',
+        'password' => 'required|string|min:6|confirmed',
+    ]);
 
-        $user = User::create([
-            'name' => $valideted['name'],
-            'email' => $valideted['email'],
-            'password' => bcrypt($valideted['password']),
-        ]);
+    $user = User::create([
+        'name' => $validated['name'],     // 2. Corrigido para $validated
+        'email' => $validated['email'],   // 2. Corrigido para $validated
+        'password' => bcrypt($validated['password']), // 2. Corrigido para $validated
+    ]);
 
-        $token = $user->createToken('api_token')->plainTextToken;
+    $token = $user->createToken('api_token')->plainTextToken;
 
-        return response()->json([
-            'user' => $user,
-            'token' => $token,
-        ], 201);
+    return response()->json([
+        'user' => $user,
+        'token' => $token,
+    ], 201);
     }
 
     public function login(Request $request)
