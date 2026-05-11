@@ -26,7 +26,13 @@ class TaskController extends Controller
     public function store(Request $request)
     {
         //
-        $task = $request->user()->tasks()->create($request->validated());
+        $validated = $request->validate([
+        'title'       => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'status'      => 'required|string',
+        ]);
+
+        $task = $request->user()->tasks()->create($validated);
         return response()->json($task, 201);
     }
 
