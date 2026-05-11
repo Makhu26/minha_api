@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use App\Models\User;
 
 class AuthController extends Controller
 {
     public function register(Request $resquest)
     {
-        $valideted = $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|string|max:255|unique:users',
             'password' => 'required|string|min:6|confirmed',
@@ -22,7 +22,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $valideted['name'],
             'email' => $valideted['email'],
-            'password' => $valideted['password'],
+            'password' => bcrypt($valideted['password']),
         ]);
 
         $token = $user->createToken('api_token')->plainTextToken;
@@ -30,6 +30,42 @@ class AuthController extends Controller
         return response()->json([
             'user' => $user,
             'token' => $token,
-        ], 200);
+        ], 201);
     }
+
+    public function login(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'requierd',
+        ]);
+
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            throw ValidationException::withMessages([
+                'email' => ['Credenciais inválidas.'],
+            ]);
+        }
+
+        $user = Auth::user();
+        $token = $user->createToken('api_token')->plainTextToken;
+
+        return response()->json([
+            'user' => $user,
+            'token' => $token,
+        ]);
+
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+        return response()->json('message', 'Logout feito com sucesso');
+    }
+
+    public function me(Request $request)
+    {
+        return response()->json($request->user());
+    }
+
+    
 }
