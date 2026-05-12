@@ -49,17 +49,19 @@ class AuthController extends Controller
         $user = Auth::user();
         $token = $user->createToken('api_token')->plainTextToken;
 
-        return response()->json([
+        /*return response()->json([
             'user' => $user,
             'token' => $token,
-        ]);
+        ]);*/
+        return redirect()->route('profile.dashboard')->with('success', 'Bem vindo!');
 
     }
 
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
-        return response()->json('message', 'Logout feito com sucesso');
+        //return response()->json(['message' =>'Logout feito com sucesso']);
+        return redirect()->route('login')->with('success', 'Deslogado com successo!');
     }
 
     public function me(Request $request)
@@ -67,5 +69,5 @@ class AuthController extends Controller
         return response()->json($request->user());
     }
 
-    
+
 }
