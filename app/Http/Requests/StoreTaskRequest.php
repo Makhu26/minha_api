@@ -34,6 +34,6 @@ class StoreTaskRequest extends FormRequest
             'title.requierd' => 'O titulo é obrigatório',
             'title.max' => 'O titulo deve ter no máximo 100 Caracters'
 
-        ]
+        ];
     }
 }

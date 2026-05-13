@@ -27,6 +27,9 @@ class TaskController extends Controller
      */
     public function store(Request $request)
     {
+
+
+
         //
         $validated = $request->validate([
         'title'       => 'required|string|max:255',
@@ -34,8 +37,22 @@ class TaskController extends Controller
         'status'      => 'required|string',
         ]);
 
-        $task = $request->user()->tasks()->create($validated);
-        return response()->json($task, 201);
+        try {
+            $request->user()->tasks()->create($validated);
+        } catch (\Exception $e) {
+             dd($e->getMessage()); // Isto vai parar o código e mostrar o erro exato da base de dados
+        }
+
+
+        //$request->user()->tasks()->create($validated);
+        /*$task = Task::create([
+            'title' => $validated['title'],
+            'description' => $validated['description'],
+            'status' => $validated['status'],
+        ]);*/
+        //return response()->json($task, 201);
+        //return redirect()->route('dashboard')->with('success', 'Cadastro realizado com sucesso!');
+
     }
 
     /**

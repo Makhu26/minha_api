@@ -2,10 +2,14 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\api\AuthController;
 
-/*Route::get('/', function () {
+Route::get('/', function () {
     return view('welcome');
-});*/
+});
+
+Route::get('login', [AuthController::class, 'create'])
+            ->name('login');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

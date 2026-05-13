@@ -5,17 +5,6 @@
         </h2>
     </x-slot>
 
-    <!--<div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("Você está conectado!") }}
-                </div>
-            </div>
-        </div>
-    </div>
-</x-app-layout>-->
-
 <div class="py-12">
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
@@ -23,6 +12,12 @@
         <div id="status-message" class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg shadow-sm transition-opacity duration-500">
             {{ __("Você está conectado!") }}
         </div>
+        @if (session('success'))
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4">
+                {{ session('success') }}
+            </div>
+        @endif
+
 
         <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6 text-gray-900">
@@ -59,6 +54,8 @@
         </div>
     </div>
 </div>
+</x-app-layout>
+
 
 <!-- Script para sumir com a mensagem após 3 segundos -->
 <script>
